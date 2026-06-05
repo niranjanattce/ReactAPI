@@ -1,7 +1,16 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './product.css'
+import { BsCart } from 'react-icons/bs'
+import {Link} from 'react-router-dom';
+
+import { useContext } from 'react';
+import { CartContext } from '../Features/ContextProvider';
+
+
+
+
 type Product = {
   id: number;
   title: string;
@@ -14,6 +23,10 @@ function Products() {
   const [products, setProducts] = useState<Product[]>([]);
   const navigate = useNavigate();
   const [search , setSearch]=useState("")
+  
+
+
+  const {cart,dispatch} = useContext(CartContext)
 
 
     useEffect(() => {
@@ -51,6 +64,12 @@ function Products() {
 
   return (
     <div className="container">
+               <div>
+                < Link to={`/Cart`}><BsCart/>{cart.length}</Link>
+        
+        
+                </div>
+        
       <h1>All Products</h1>
       <input type="text" placeholder="search here" onChange={(e)=>setSearch(e.target.value)}/>
 
@@ -75,6 +94,9 @@ function Products() {
             </p>
 
             <h3>₹{item.price}</h3>
+
+                    <button onClick={(e) => {e.stopPropagation();dispatch({type: "ADD",payload: item});}}>Add to Cart</button>
+
           </div>
         ))}
       </div>
